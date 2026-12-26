@@ -28,7 +28,7 @@
         android:layout_marginEnd="8dp"
         android:ems="10"
         android:hint="Insira o consumo por litro"
-        android:inputType="number"
+        android:inputType="numberDecimal"
         android:textColor="@color/white"
         android:textColorHint="@color/material_dynamic_neutral_variant70"
         android:textColorLink="@color/white"

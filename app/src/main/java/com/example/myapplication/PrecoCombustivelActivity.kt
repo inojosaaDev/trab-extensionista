@@ -37,9 +37,13 @@ class PrecoCombustivelActivity : AppCompatActivity() {
         val btnPrecoCombustivelProximo = findViewById<Button>(R.id.btnPrecoCombustivelProximo)
 
         btnPrecoCombustivelProximo.setOnClickListener {
-            val edtPrecoCombustivelValor = edtPrecoCombustivel.text.toString().toDouble()
+            val preco = edtPrecoCombustivel.text.toString().toDoubleBR()
+            if (preco == null || preco <= 0) {
+                edtPrecoCombustivel.error = "Informe um preço válido"
+                return@setOnClickListener
+            }
             val intent = Intent(this, ConsumoLitroActivity::class.java)
-            intent.putExtra("PRECO-COMBUSTIVEL", edtPrecoCombustivelValor)
+            intent.putExtra(Extras.PRECO_LITRO, preco)
             startActivity(intent)
         }
 

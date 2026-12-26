@@ -35,15 +35,19 @@ class ConsumoLitroActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowHomeEnabled(true)
 
-        val precoCombustivel = intent.getDoubleExtra("PRECO-COMBUSTIVEL", 0.0)
-        val edtConsumoLitro = findViewById<EditText>(R.id.edtConsumoLitro,)
+        val precoCombustivel = intent.getDoubleExtra(Extras.PRECO_LITRO, 0.0)
+        val edtConsumoLitro = findViewById<EditText>(R.id.edtConsumoLitro)
         val btnConsumoLitro = findViewById<Button>(R.id.btnConsumoLitroProximo)
 
         btnConsumoLitro.setOnClickListener {
-            val consumoLitroValor = edtConsumoLitro.text.toString().toInt()
+            val consumo = edtConsumoLitro.text.toString().toDoubleBR()
+            if (consumo == null || consumo <= 0) {
+                edtConsumoLitro.error = "Informe um consumo maior que zero"
+                return@setOnClickListener
+            }
             val intent = Intent(this, DistanciaActivity::class.java)
-            intent.putExtra("CONSUMO_LITRO", consumoLitroValor)
-            intent.putExtra("PRECO_LITRO", precoCombustivel)
+            intent.putExtra(Extras.CONSUMO_LITRO, consumo)
+            intent.putExtra(Extras.PRECO_LITRO, precoCombustivel)
             startActivity(intent)
         }
 

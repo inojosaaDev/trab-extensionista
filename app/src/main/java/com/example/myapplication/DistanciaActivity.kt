@@ -35,30 +35,32 @@ class DistanciaActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.setDisplayShowHomeEnabled(true)
 
-        val precoCombustivel = intent.getDoubleExtra("PRECO_LITRO", 0.0)
-        val consumoPorLitro = intent.getIntExtra("CONSUMO_LITRO", 0)
+        val precoCombustivel = intent.getDoubleExtra(Extras.PRECO_LITRO, 0.0)
+        val consumoPorLitro = intent.getDoubleExtra(Extras.CONSUMO_LITRO, 0.0)
 
         val edtDistancia = findViewById<EditText>(R.id.edtDistancia)
         val btnDistanciaCalcular = findViewById<Button>(R.id.btnDistanciaCalcular)
 
         btnDistanciaCalcular.setOnClickListener {
+            val distancia = edtDistancia.text.toString().toDoubleBR()
+            if (distancia == null || distancia <= 0) {
+                edtDistancia.error = "Informe uma distância maior que zero"
+                return@setOnClickListener
+            }
+            if (consumoPorLitro <= 0) {
+                edtDistancia.error = "Consumo inválido, volte e informe novamente"
+                return@setOnClickListener
+            }
 
-            val distancia = edtDistancia.text.toString().toInt()
-            val consumo = consumoPorLitro
-            val precoLitro = precoCombustivel
-
-            //Calculo de litro necessarios
-            val litrosNecessarios = distancia / consumo
-
-            //Calculo custo total
-            val custoTotal = litrosNecessarios * precoLitro
+            // Litros necessários e custo total (tudo em Double, sem truncar)
+            val litrosNecessarios = distancia / consumoPorLitro
+            val custoTotal = litrosNecessarios * precoCombustivel
 
             val intent = Intent(this, ResultadoActivity::class.java)
-            intent.putExtra("DISTANCIA_PRECO_LITRO", precoLitro)
-            intent.putExtra("DISTANCIA_CONSUMO_LITRO", consumo)
-            intent.putExtra("DISTANCIA_VALOR", distancia)
-            intent.putExtra("DISTANCIA_CUSTO_TOTAL", custoTotal)
-
+            intent.putExtra(Extras.PRECO_LITRO, precoCombustivel)
+            intent.putExtra(Extras.CONSUMO_LITRO, consumoPorLitro)
+            intent.putExtra(Extras.DISTANCIA, distancia)
+            intent.putExtra(ResultadoActivity.EXTRA_CUSTO_TOTAL, custoTotal)
             startActivity(intent)
         }
 
